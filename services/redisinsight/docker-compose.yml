@@ -1,8 +1,18 @@
+version: "3.8"
+
 services:
   redisinsight:
-    image: redis/redisinsight:latest
+    image: redis/redisinsight:2.54.0
     container_name: redisinsight
     restart: unless-stopped
     ports:
       - "5540:5540"
-    # Tạm thời không dùng environment, không mount volume
+    environment:
+      RI_ACCEPT_TERMS_AND_CONDITIONS: "true"
+    volumes:
+      - ../../data/redisinsight:/db
+    networks:
+      - redis-network
+networks:
+  redis-network:
+    driver: bridge

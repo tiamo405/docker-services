@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # Đường dẫn dữ liệu trên host (sửa nếu cần)
-DATA_DIR="../../data/redisinsight"
+DATA_DIR="/home/namtp/docker-services/data/redisinsight"
 
 # Tên container
 CONTAINER_NAME="redisinsight"
