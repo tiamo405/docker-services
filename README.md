@@ -1,6 +1,6 @@
 # Docker Services
 
-A complete Docker services setup with MySQL, MongoDB, PostgreSQL, Redis, and MinIO.
+A complete Docker services setup with MySQL, MongoDB, PostgreSQL, Redis, MinIO, and n8n.
 
 ## Project Structure
 
@@ -22,15 +22,19 @@ docker-services/
 │   │   ├── docker-compose.yml
 │   │   └── config/
 │   │       └── redis.conf
-│   └── minio/
+│   ├── minio/
+│   │   ├── docker-compose.yml
+│   │   └── config/
+│   └── n8n/
 │       ├── docker-compose.yml
-│       └── config/
+│       └── README.md
 └── data/                       # Persistent data storage
     ├── mysql/
     ├── mongodb/
     ├── postgres/
     ├── redis/
-    └── minio/
+    ├── minio/
+    └── n8n/
 ```
 
 ## Data Persistence
@@ -41,6 +45,7 @@ All services are configured to store data in `~/docker-services/data/` directory
 - PostgreSQL data: `~/docker-services/data/postgres`
 - Redis data: `~/docker-services/data/redis`
 - MinIO data: `~/minio/data` (separate location for MinIO)
+- n8n data: `~/docker-services/data/n8n`
 
 ## Usage
 
@@ -50,7 +55,7 @@ cd ~/
 git clone https://github.com/tiamo405/docker-services.git
 cd ~/docker-services/
 mkdir data
-mkdir data/{mysql,mongodb,redis,postgres,minio}
+mkdir data/{mysql,mongodb,redis,postgres,minio,n8n}
 chmod +x install-docker.sh
 ./install-docker.sh
 
@@ -67,6 +72,7 @@ cd services/mongodb && docker compose up -d
 cd services/postgres && docker compose up -d
 cd services/redis && docker compose up -d
 cd services/minio && docker compose up -d
+cd services/n8n && docker compose up -d
 ```
 
 ### Stop all services
@@ -113,6 +119,13 @@ docker compose down
 - Web UI: http://localhost:9001
 - API: http://localhost:9000
 - Admin: admin / minioadmin
+
+### n8n
+
+- Web UI: http://localhost:5678
+- Timezone: Asia/Ho_Chi_Minh
+- Data: `~/docker-services/data/n8n`
+- Tài khoản owner được tạo trên Web UI ở lần chạy đầu tiên
 
 ## Configuration
 
